@@ -10,8 +10,8 @@ app = FastAPI(
     title="E-commerce Fraud Triage API",
     description=(
         "Real-time card-not-present fraud scoring on the IEEE-CIS dataset. "
-        "Returns a binary flag (0=pass, 1=review) and calibrated probability. "
-        "Operating threshold set at 0.0957 for ~85% recall / 67% precision."
+        "Returns a binary flag (0=pass, 1=review) and an uncalibrated model score. "
+        "Operating threshold 0.0957, tuned for ~85% recall / 67% precision on a random split (optimistic; see README Limitations)."
     ),
     version="1.0.0",
 )
