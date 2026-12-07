@@ -19,3 +19,4 @@ response.json
 .vscode/
 .idea/
 *.log
+artifacts_time_split/

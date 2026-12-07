@@ -74,8 +74,8 @@ def render_result(resp, err, payload):
         st.progress(min(max(probability, 0.0), 1.0))
         st.caption(
             f"Threshold is set for ~{RECALL_AT_THRESHOLD:.0%} recall / "
-            f"~{PRECISION_AT_THRESHOLD:.0%} precision on held-out test data "
-            f"— not the default 0.5. See DECISIONS.md for why."
+            f"~{PRECISION_AT_THRESHOLD:.0%} precision on a random split (optimistic: a time-ordered re-evaluation gave ~77% recall / ~14% precision) "
+            f"— not the default 0.5. Treat flags as scores, not verdicts. See DECISIONS.md."
         )
         with st.expander("Raw request / response"):
             st.markdown("**Sent to `/predict`:**")
@@ -122,7 +122,7 @@ limitation of exposing a tabular fraud model through a browser form, not
 a bug in this demo.
 
 Operating threshold: **{OPERATING_THRESHOLD}** (not 0.5) — chosen for
-~{RECALL_AT_THRESHOLD:.0%} recall / ~{PRECISION_AT_THRESHOLD:.0%} precision.
+~{RECALL_AT_THRESHOLD:.0%} recall / ~{PRECISION_AT_THRESHOLD:.0%} precision **on a random train/test split, which is optimistic**. On a time-ordered re-evaluation of the same pipeline (train on earlier days, test on later ones) PR-AUC was 0.48 against 0.84 for a random split, and a threshold tuned for 85% recall on validation delivered ~77% recall at ~14% precision on the later days. This deployed model itself has not been scored on future data.
 Full reasoning in `DECISIONS.md`.
 """)
 
